@@ -389,8 +389,15 @@ body,.hero .lede,h1,h2,h3{color:var(--ivoire)}
    collé au coin et pleine hauteur, a la maniere d'Arturia : couleur franche,
    angles droits, lettres sombres dessus, aucun relief. */
 .bar .wrap{width:100%;max-width:none;margin:0;padding-right:var(--marge);align-items:stretch}
-/* le conteneur s'etire pour le bloc : la navigation, elle, reste centree */
-.bar .nav{display:flex;align-items:center}
+/* le conteneur s'etire pour le bloc ; la navigation est centree sur la page,
+   pas sur l'espace restant, donc elle ne bouge pas quand le bloc change de
+   largeur. Elle se cale sur la barre, pas sur le conteneur, qui a une marge
+   a droite et decalerait le centre. En dessous de 640px elle reprend sa
+   place a droite pour ne pas passer sous le monogramme. */
+.bar .nav{display:flex;align-items:center;
+  position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+@media(max-width:640px){
+  .bar .nav{position:static;transform:none;height:auto;margin-left:auto}}
 .brand .logo .li,.brand .logo .lo,.brand .logo .gen,.brand .logo .rm{display:none}
 .brand{
   position:relative;isolation:isolate;overflow:hidden;
