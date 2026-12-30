@@ -122,7 +122,8 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
 .brand{display:flex;align-items:center;gap:13px;text-decoration:none}
 .brand b{font-family:var(--titre);font-weight:800;font-size:22px;letter-spacing:-.045em}
-.nav{display:flex;gap:30px;font-size:15px;letter-spacing:-.005em}
+/* cale sur le menu de sodasound.fr : 20px, graisse 600, 28px entre les liens */
+.nav{display:flex;gap:28px;font-size:19px;font-weight:600;letter-spacing:-.005em}
 .nav a{color:var(--gris);text-decoration:none;transition:color .15s}
 .nav a:hover{color:var(--encre)}
 /* chaque plugin s'allume de sa couleur, au survol et sur sa page */
