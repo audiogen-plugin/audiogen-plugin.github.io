@@ -54,18 +54,48 @@ var CONFIG = {
 
     var btn = document.createElement("button");
     btn.type = "submit"; btn.className = "btn";
-    btn.textContent = "Télécharger";
+    btn.textContent = "Recevoir par mail";
 
     var note = document.createElement("p");
     note.className = "note";
-    note.textContent = "Gratuit. L'adresse sert à prévenir des mises à jour, rien d'autre.";
+    note.textContent = "Gratuit. Le lien arrive par mail ; l'adresse sert aussi à "
+                     + "prévenir des mises à jour, rien d'autre.";
+
+    /* La ligne qui s'affiche quand on connaît déjà l'adresse : un seul clic
+       pour les plugins suivants, et de quoi en changer. */
+    var connu = document.createElement("p");
+    connu.className = "note connu"; connu.hidden = true;
 
     var dit = document.createElement("p");
     dit.className = "dit"; dit.hidden = true;
     dit.setAttribute("role", "status");
 
     form.appendChild(champ); form.appendChild(btn);
-    box.appendChild(form); box.appendChild(note); box.appendChild(dit);
+    box.appendChild(form); box.appendChild(connu); box.appendChild(note); box.appendChild(dit);
+
+    /* L'adresse est retenue par le navigateur : une fois donnée sur un
+       plugin, les deux autres se demandent en un clic. Le stockage peut
+       échouer (navigation privée) : ce n'est jamais bloquant. */
+    function retenu(){ try { return localStorage.getItem("audiogen:mail") || ""; } catch(e){ return ""; } }
+    function retiens(m){ try { localStorage.setItem("audiogen:mail", m); } catch(e){} }
+    function oublie(){ try { localStorage.removeItem("audiogen:mail"); } catch(e){} }
+
+    function montreConnu(){
+      var m = retenu();
+      if(!m){ champ.hidden = false; champ.required = true; connu.hidden = true; return; }
+      champ.value = m;
+      champ.hidden = true; champ.required = false;
+      connu.hidden = false;
+      connu.textContent = "Au nom de " + m + ". ";
+      var chg = document.createElement("button");
+      chg.type = "button"; chg.className = "lien-sobre";
+      chg.textContent = "Ce n'est pas toi ?";
+      chg.addEventListener("click", function(){
+        oublie(); champ.value = ""; montreConnu(); champ.focus();
+      });
+      connu.appendChild(chg);
+    }
+    montreConnu();
 
     function parle(texte, raté){
       dit.hidden = false;
@@ -75,7 +105,8 @@ var CONFIG = {
 
     form.addEventListener("submit", function(e){
       e.preventDefault();
-      if(!champ.checkValidity()){ champ.reportValidity(); return; }
+      if(!champ.hidden && !champ.checkValidity()){ champ.reportValidity(); return; }
+      if(!champ.value){ champ.hidden = false; champ.required = true; champ.focus(); return; }
 
       btn.disabled = true;
       var avant = btn.textContent;
@@ -90,20 +121,35 @@ var CONFIG = {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: corps.toString()
       }).then(function(r){
-        return r.json().then(function(j){ return { ok: r.ok, j: j }; });
+        return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; });
       }).then(function(res){
-        if(!res.ok || !res.j.jeton){
-          parle(res.j && res.j.erreur === "adresse"
-            ? "Cette adresse n'a pas l'air d'en être une. Vérifie."
-            : "Le téléchargement n'a pas démarré. Réessaie, ou écris-moi.", true);
+        /* Le serveur peut encore livrer en direct tant que l'envoi par mail
+           n'est pas branche : on suit ce qu'il repond. */
+        if(res.ok && res.j.jeton){
+          retiens(champ.value.trim().toLowerCase());
+          window.location.href = CONFIG.livraison + "?p=" + encodeURIComponent(nom) +
+                                 "&t=" + encodeURIComponent(res.j.jeton);
+          parle("C'est parti. L'archive contient le dossier .vst3 : copie-le dans "
+              + "C:\\Program Files\\Common Files\\VST3, puis relance la recherche "
+              + "de plugins dans ton logiciel.");
+          form.hidden = true; note.hidden = true; connu.hidden = true;
           return;
         }
-        window.location.href = CONFIG.livraison + "?p=" + encodeURIComponent(nom) +
-                               "&t=" + encodeURIComponent(res.j.jeton);
-        parle("C'est parti. L'archive contient le dossier .vst3 : copie-le dans " +
-              "C:\\Program Files\\Common Files\\VST3, puis relance la recherche " +
-              "de plugins dans ton logiciel.");
-        form.hidden = true; note.hidden = true;
+        if(!res.ok || !res.j.envoye){
+          var e = res.j && res.j.erreur;
+          parle(e === "adresse"      ? "Cette adresse n'a pas l'air d'en être une. Vérifie."
+              : res.status === 429   ? "Trop d'envois aujourd'hui. Réessaie demain, ou écris-moi."
+              : e === "envoi non configure"
+                                     ? "L'envoi par mail n'est pas encore branché. Écris-moi, je t'envoie le fichier."
+                                     : "Le mail n'est pas parti. Réessaie dans un instant, ou écris-moi.", true);
+          return;
+        }
+        retiens(champ.value.trim().toLowerCase());
+        parle(res.j.deja
+          ? "Un lien est déjà parti vers cette adresse il y a moins de dix minutes. Regarde tes mails."
+          : "C'est envoyé à " + champ.value.trim() + ". Le lien reste valable une semaine. "
+            + "S'il n'arrive pas, regarde dans les indésirables.");
+        form.hidden = true; note.hidden = true; connu.hidden = true;
       }).catch(function(){
         parle("Le serveur n'a pas répondu. Réessaie dans un instant.", true);
       }).then(function(){
