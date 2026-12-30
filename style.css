@@ -80,7 +80,7 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 /* le A en triangle plein, meme hauteur de capitale que le bloc UD */
 .logo .la{
   display:inline-block;width:.575em;height:.72em;height:1cap;
-  margin:0 -.115em 0 0;vertical-align:baseline;overflow:hidden;
+  margin:0 .028em 0 0;vertical-align:baseline;overflow:hidden;
   color:transparent;text-indent:-999em;
   background:var(--encre);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125'%3E%3Cpath d='M45.1 8.2a5.5 5.5 0 0 1 9.8 0l41.9 106.6a4.6 4.6 0 0 1-4.3 6.2H7.5a4.6 4.6 0 0 1-4.3-6.2z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
@@ -91,7 +91,7 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
    dessinees en masque pour qu'elles suivent la taille du texte */
 .logo .ud{
   display:inline-block;width:1.2em;height:.72em;height:1cap;
-     margin:0 -.08em 0 -.01em;vertical-align:baseline;overflow:hidden;
+     margin:0 -.02em 0 -.01em;vertical-align:baseline;overflow:hidden;
   color:transparent;text-indent:-999em;
   background:var(--encre);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M0 0h48v36a24 24 0 0 1-48 0z'/%3E%3Cpath d='M52 0h18a30 30 0 0 1 0 60H52z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
@@ -107,9 +107,9 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 
 /* GEN : la fin du mot se retire derriere le bloc AUDIO. Graisse plus fine,
    lettres un peu respirees, pour que les formes pleines gardent le poids */
-.logo .gen{letter-spacing:-.075em;margin-left:-.05em;margin-right:.075em}
+.logo .gen{letter-spacing:-.063em;margin-left:.005em;margin-right:.075em}
 /* I, O et GEN resserres pour tenir le meme interlettre que le bloc A U D */
-.logo .lo{margin-left:-.05em;margin-right:-.005em}
+.logo .lo{margin-left:-.014em;margin-right:0}
 
 /* ---------- la porte ---------- */
 
@@ -129,7 +129,6 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 .nav a[style]:hover,.nav a[style]:focus-visible{color:var(--c)}
 .nav a[aria-current="page"]{color:var(--encre)}
 .nav a[style][aria-current="page"]{color:var(--c)}
-@media(max-width:820px){.nav{display:none}}
 
 
 /* ---------- accueil : le mot, et les trois plugins posés ---------- */
@@ -513,3 +512,29 @@ footer{
 @media(prefers-reduced-motion:reduce){
   .hero .logo,.prod h1,.tete-page h1,.hero .lede,.prod .role-gros,.tete-page .sous,
   .hero .meta-row,.prod .specs,.prod .buy,.prod .shot,.hero .pile,.bar .brand{animation:none}}
+
+
+/* ---------- telephone : tout doit tenir sans s'ecraser ---------- */
+/* la pile de trois captures prenait un ecran entier et debordait sur les
+   cotes. En dessous de 640px elle devient un eventail pose en ligne :
+   meme idee, deux fois moins haut, rien de coupe. */
+@media(max-width:640px){
+  .pile{aspect-ratio:auto;max-width:none;margin-top:34px;
+    display:flex;justify-content:center;align-items:flex-start}
+  .pile>a{position:static;flex:none;width:36%;margin:0}
+  /* chaque carte passe devant la precedente : le nom, en haut a gauche,
+     n'est jamais recouvert par la voisine */
+  .pile>a:nth-child(1){--r:-5deg;margin:4% -8% 0 0;z-index:1}
+  .pile>a:nth-child(2){--r:4deg;margin:0 -8% 0 0;z-index:2}
+  .pile>a:nth-child(3){--r:-2deg;margin:9% 0 0 0;z-index:3}
+  /* la navigation collait au monogramme */
+  .bar .nav{margin-left:16px;gap:16px;font-size:13px}
+  .brand{padding:0 14px}
+  /* la capture reste le sujet de la page, mais pleine largeur elle poussait
+     le nom et le bouton hors du premier ecran */
+  .prod .shot{max-width:84%;margin-inline:auto}
+}
+@media(max-width:560px){
+  .trio-grid .carte{width:36%}
+  .trio-grid .carte:nth-child(1),.trio-grid .carte:nth-child(2){margin-right:-22px}
+}
