@@ -77,6 +77,21 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 .dots .r{background:var(--rouge);box-shadow:0 0 14px rgba(255,95,87,.42)}
 .dots.sm i{width:10px;height:10px}
 
+/* Le mot et le monogramme sont des SVG. Le creux du IOGEN est une vraie
+   decoupe par masque : le fond passe au travers, photo comprise.
+   Dimensions en em, 1000 unites de trace = 1em, capitale = 660. */
+/* le mot s'aligne avec le ™ : le SVG ne doit pas forcer un retour a la ligne */
+.mot-svg{display:block;width:4.2047em;height:.710em}
+.hero .logo{display:flex;align-items:flex-start;gap:.5em}
+/* au titre, le mot est pilote en largeur directe plutot qu'en em : les lettres
+   etant imbriquees, le rapport largeur/hauteur n'est plus celui du texte */
+.hero .logo .mot-svg{width:clamp(250px,43vw,545px);height:auto}
+/* au pied, le mot doit rester assez grand pour que le contour fasse au moins
+   un pixel : en dessous il se delave et le mot devient illisible */
+footer .nom.logo{font-size:0}
+footer .mot-svg{width:178px;height:auto}
+.aud-svg{display:block;width:1.6302em;height:.6732em}
+
 /* le A en triangle plein, meme hauteur de capitale que le bloc UD */
 .logo .la{
   display:inline-block;width:.575em;height:.72em;height:1cap;
@@ -405,7 +420,6 @@ body,.hero .lede,h1,h2,h3{color:var(--ivoire)}
   position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
 @media(max-width:640px){
   .bar .nav{position:static;transform:none;height:auto;margin-left:auto}}
-.brand .logo .li,.brand .logo .lo,.brand .logo .gen,.brand .logo .rm{display:none}
 .brand{
   position:relative;isolation:isolate;overflow:hidden;
   align-self:stretch;display:inline-flex;align-items:center;
@@ -420,9 +434,8 @@ body,.hero .lede,h1,h2,h3{color:var(--ivoire)}
   transition:transform .42s cubic-bezier(.76,0,.24,1)}
 .brand:hover::before,.brand:focus-visible::before{
   transform:translateX(calc(-100% + 11px))}
-.brand .logo .la,.brand .logo .ud{background:#070603;transition:background-color .42s ease}
-.brand:hover .logo .la,.brand:hover .logo .ud,
-.brand:focus-visible .logo .la,.brand:focus-visible .logo .ud{background:var(--ivoire)}
+.brand{color:#070603;transition:color .42s ease}
+.brand:hover,.brand:focus-visible{color:var(--ivoire)}
 /* le bloc prend la couleur de la page : chaque plugin la sienne, l'accueil
    et les questions le rouge de la marque. Comme chez Arturia, il ne bouge
    ni au survol ni au defilement : c'est un reperage, pas une animation. */
@@ -474,25 +487,10 @@ footer{
   border-top:1px solid rgba(246,236,216,.09);
   position:relative;z-index:1000}
 
-/* ---------- un peu de grain dans le mot ----------
-   Le grain global passe déjà par-dessus tout. Ici on en met *dans* les
-   lettres : une texture de bruit multipliée sur l'encre. Pour les formes
-   pleines ça passe par leur masque, pour le texte par un découpage.
-   Seul le grand logo est concerné, pas celui de la barre : à petite taille
-   le grain ne fait pas matière, il fait sale. */
-.hero .logo{
-  --grain-mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
-  background-image:var(--grain-mot),linear-gradient(0deg,var(--encre),var(--encre));
-  background-blend-mode:multiply,normal;
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
-}
-.hero .logo .la,.hero .logo .ud{
-  background-image:var(--grain-mot),linear-gradient(0deg,var(--encre),var(--encre));
-  background-blend-mode:multiply,normal;
-}
-/* le ® garde sa couleur : il est trop petit pour porter du grain */
-.hero .logo .rm{-webkit-text-fill-color:var(--gris)}
+/* Le mot est desormais un SVG : le grain par decoupage de texte ne s'y
+   applique plus. Surtout, il posait color:transparent sur le titre, ce qui
+   aurait efface le trace, qui est peint en currentColor. */
+.hero .logo .rm{color:var(--gris)}
 
 /* la photo derive deux fois plus vite qu'avant */
 .piece{animation-duration:60s}
