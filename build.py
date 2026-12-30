@@ -104,6 +104,7 @@ def tete(titre, desc, canon, image, ld_blocs):
 <meta name="description" content="{desc}">
 <meta name="author" content="AUDIOGEN">
 <meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="mzxFbqCSR3H7-9XZ5SWn6BYe-lM--ZNvp41mlciJV7A">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#16120e">
 
