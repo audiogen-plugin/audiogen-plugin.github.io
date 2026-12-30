@@ -91,7 +91,7 @@ QUESTIONS = [
 
 MOT = ('<span class="la">A</span><span class="ud">U<span class="ld">D</span></span>'
        '<span class="li">I</span><span class="lo">O</span><span class="gen">GEN</span>')
-MOT_HERO = MOT + '<sup class="rm">\u00ae</sup>'
+MOT_HERO = MOT + '<sup class="rm">\u2122</sup>'
 
 
 def tete(titre, desc, canon, image, ld_blocs, partage=None):
