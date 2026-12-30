@@ -77,18 +77,10 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 .dots .r{background:var(--rouge);box-shadow:0 0 14px rgba(255,95,87,.42)}
 .dots.sm i{width:10px;height:10px}
 
-/* Interlettre optique du mot : on egalise le BLANC PERCU entre deux formes
-   (la reserve, plafonnee a un tiers de la hauteur de capitale), et non la
-   distance la plus courte. Le A est un triangle : il ouvre deja une large
-   reserve en haut, donc il doit serrer plus bas qu'une lettre a flanc droit.
-   Mesure avant reglage : AU 15.2px, UD 5.7, DI 9.4, IO 8.6, OG 11.5,
-   GE 9.4, EN 10.7 (a 84px). Le A est ramene a 9.7, l'ecart le plus court
-   restant a 2.8px : aucune forme n'en touche une autre. */
-
 /* le A en triangle plein, meme hauteur de capitale que le bloc UD */
 .logo .la{
   display:inline-block;width:.575em;height:.72em;height:1cap;
-  margin:0 -.0464em 0 0;vertical-align:baseline;overflow:hidden;
+  margin:0 -.115em 0 0;vertical-align:baseline;overflow:hidden;
   color:transparent;text-indent:-999em;
   background:var(--encre);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125'%3E%3Cpath d='M45.1 8.2a5.5 5.5 0 0 1 9.8 0l41.9 106.6a4.6 4.6 0 0 1-4.3 6.2H7.5a4.6 4.6 0 0 1-4.3-6.2z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
@@ -99,7 +91,7 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
    dessinees en masque pour qu'elles suivent la taille du texte */
 .logo .ud{
   display:inline-block;width:1.2em;height:.72em;height:1cap;
-     margin:0 -.017em 0 -.01em;vertical-align:baseline;overflow:hidden;
+     margin:0 -.08em 0 -.01em;vertical-align:baseline;overflow:hidden;
   color:transparent;text-indent:-999em;
   background:var(--encre);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M0 0h48v36a24 24 0 0 1-48 0z'/%3E%3Cpath d='M52 0h18a30 30 0 0 1 0 60H52z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
@@ -115,9 +107,9 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 
 /* GEN : la fin du mot se retire derriere le bloc AUDIO. Graisse plus fine,
    lettres un peu respirees, pour que les formes pleines gardent le poids */
-.logo .gen{letter-spacing:-.067em;margin-left:-.007em;margin-right:.075em}
+.logo .gen{letter-spacing:-.075em;margin-left:-.05em;margin-right:.075em}
 /* I, O et GEN resserres pour tenir le meme interlettre que le bloc A U D */
-.logo .lo{margin-left:-.002em;margin-right:0}
+.logo .lo{margin-left:-.05em;margin-right:-.005em}
 
 /* ---------- la porte ---------- */
 
