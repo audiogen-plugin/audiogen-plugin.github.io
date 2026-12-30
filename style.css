@@ -81,7 +81,7 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
    decoupe par masque : le fond passe au travers, photo comprise.
    Dimensions en em, 1000 unites de trace = 1em, capitale = 660. */
 /* le mot s'aligne avec le ™ : le SVG ne doit pas forcer un retour a la ligne */
-.mot-svg{display:block;width:4.2047em;height:.710em}
+.mot-svg{display:block;width:4.2047em;height:0.7380em}
 .hero .logo{display:flex;align-items:flex-start;gap:.5em}
 /* au titre, le mot est pilote en largeur directe plutot qu'en em : les lettres
    etant imbriquees, le rapport largeur/hauteur n'est plus celui du texte */
