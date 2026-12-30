@@ -7,6 +7,7 @@ import json, os, pathlib
 RACINE = pathlib.Path(__file__).parent
 MARQUE = "#ff5f57"
 SITE = "https://audiogen-plugin.github.io"
+KOFI = "https://ko-fi.com/audiogenplugin"
 MAIL = "audiogen.plugin@gmail.com"
 
 PLUGINS = [
@@ -87,6 +88,11 @@ QUESTIONS = [
      "Pas encore. Les versions macOS, en VST3 et en AU, signées et notarisées par Apple, sont en préparation."),
     ("Qu'est-ce qui se passe quand le potard est à zéro ?",
      "Rien. Le son qui sort est exactement celui qui entre, à l'échantillon près."),
+    ("Pourquoi c'est gratuit ?",
+     "Parce que je les ai faits pour moi d'abord, et que les sortir ne me coûte rien de plus. "
+     "Il n'y a pas de version payante derrière, pas de publicité, et l'adresse mail demandée au "
+     "téléchargement ne sert qu'à prévenir des mises à jour. Si un plugin te sert et que tu veux "
+     f'soutenir la suite, il y a <a href="{KOFI}" rel="noopener">un Ko-fi</a>, sans aucune obligation.'),
 ]
 
 MOT = ('<span class="la">A</span><span class="ud">U<span class="ld">D</span></span>'
@@ -167,6 +173,7 @@ def pied():
       <div>Une question, un bug, une idée</div>
       <a href="mailto:{MAIL}">{MAIL}</a>
       <a href="/#conditions">Conditions</a>
+      <a href="{KOFI}" rel="noopener">Me soutenir</a>
     </div>
     <p class="fine">Les plugins sont gratuits, livrés en VST3 64 bits pour Windows. Les versions macOS, en VST3 et en AU, sont en préparation. Le téléchargement demande une adresse mail, qui sert uniquement à prévenir des mises à jour.</p>
   </div>
@@ -312,7 +319,7 @@ def page_accueil():
   <div class="wrap">
     <h2>Conditions</h2>
     <dl class="cgv">
-      <div><dt>Le prix</dt><dd>Il n'y en a pas. Les trois plugins sont gratuits, sans version limitée, sans compte à créer, sans date d'expiration.</dd></div>
+      <div><dt>Le prix</dt><dd>Il n'y en a pas. Les trois plugins sont gratuits, sans version limitée, sans compte à créer, sans date d'expiration. Si l'un d'eux te sert et que tu veux soutenir la suite, il y a <a href="{KOFI}" rel="noopener">un Ko-fi</a>, sans aucune obligation.</dd></div>
       <div><dt>Ce que tu as le droit d'en faire</dt><dd>Les utiliser sur tes machines, pour tes projets, y compris commerciaux : ce que tu produis avec est à toi, sans royalties ni mention à faire. Ce que tu ne peux pas faire, c'est les revendre, les remettre en téléchargement ailleurs ou les intégrer à un autre produit.</dd></div>
       <div><dt>Ton adresse mail</dt><dd>Elle est demandée avant le téléchargement et conservée pour une seule chose : prévenir des mises à jour et des prochains plugins. Elle n'est ni vendue, ni transmise, ni utilisée pour autre chose. Pour être retiré de la liste, écris à <a href="mailto:{MAIL}">{MAIL}</a> et c'est fait le jour même.</dd></div>
       <div><dt>Compatibilité</dt><dd>VST3 64 bits pour Windows uniquement. Il n'y a pas de version macOS à ce jour.</dd></div>
