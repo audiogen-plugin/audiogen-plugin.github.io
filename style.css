@@ -98,6 +98,10 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M0 0h48v36a24 24 0 0 1-48 0z'/%3E%3Cpath d='M52 0h18a30 30 0 0 1 0 60H52z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
 }
 
+/* la mention de marque, posee en exposant a cote du mot */
+.logo .rm{font-family:var(--texte);font-weight:600;font-size:.19em;letter-spacing:0;
+  vertical-align:super;margin-left:.08em;color:var(--gris)}
+
 /* le D et le O restent de l'encre : plus de lumière qui s'allume dans le mot */
 .logo .ld,.logo .lo{color:inherit}
 
@@ -112,8 +116,7 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 /* ---------- barre du haut ---------- */
 .bar{
   position:sticky;top:0;z-index:20;
-  background:color-mix(in srgb,var(--fond) 72%,transparent);
-  backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);
+  background:var(--fond);
   border-bottom:1px solid var(--trait);
 }
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
@@ -121,7 +124,11 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 .brand b{font-family:var(--titre);font-weight:800;font-size:22px;letter-spacing:-.045em}
 .nav{display:flex;gap:30px;font-size:15px;letter-spacing:-.005em}
 .nav a{color:var(--gris);text-decoration:none;transition:color .15s}
-.nav a:hover,.nav a[aria-current="page"]{color:var(--encre)}
+.nav a:hover{color:var(--encre)}
+/* chaque plugin s'allume de sa couleur, au survol et sur sa page */
+.nav a[style]:hover,.nav a[style]:focus-visible{color:var(--c)}
+.nav a[aria-current="page"]{color:var(--encre)}
+.nav a[style][aria-current="page"]{color:var(--c)}
 @media(max-width:820px){.nav{display:none}}
 
 
@@ -143,9 +150,9 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 }
 .lede{
   margin:clamp(26px,4vw,42px) 0 0;max-width:16ch;
-  font-family:var(--titre);font-weight:500;
-  font-size:clamp(26px,3.9vw,44px);line-height:1.1;letter-spacing:-.025em;
-  color:color-mix(in srgb,var(--encre) 76%,var(--gris));
+  font-family:var(--titre);font-weight:800;
+  font-size:clamp(26px,3.9vw,44px);line-height:1.02;letter-spacing:-.045em;
+  color:color-mix(in srgb,var(--encre) 86%,var(--gris));
 }
 .hero-sous{margin:20px 0 0;max-width:46ch;color:var(--gris);font-size:17.5px}
 .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;font-size:13.5px;color:var(--gris)}
@@ -175,29 +182,42 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 
 /* ---------- le trio sur l'accueil ---------- */
 .trio{padding:clamp(50px,8vw,96px) 0;border-top:1px solid var(--trait)}
-.trio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:clamp(20px,3vw,34px);margin-top:44px}
+.trio-grid{display:flex;justify-content:center;align-items:flex-start;gap:0;margin-top:44px}
+/* les deux faces se recouvrent, comme la pile de l'accueil */
+.trio-grid .carte{width:min(252px,33%);flex:none;transform:rotate(var(--r,0deg))}
+.trio-grid .carte:nth-child(1){--r:-4deg;margin-right:clamp(-70px,-6.5vw,-30px);z-index:1}
+.trio-grid .carte:nth-child(2){--r:3.5deg;margin-top:clamp(18px,3vw,34px);margin-right:clamp(-70px,-6.5vw,-30px);z-index:2}
+.trio-grid .carte:nth-child(3){--r:-2deg;margin-top:clamp(6px,1.4vw,16px);z-index:0}
+/* la troisieme face n'existe pas encore : un casier vide, a la place */
+.carte.venir{cursor:default}
+.carte.venir .face{display:flex;align-items:center;justify-content:center;
+  aspect-ratio:1040/1500;border-radius:16px;border:1px dashed var(--trait);
+  background:color-mix(in srgb,var(--encre) 4%,transparent);box-shadow:var(--ombre)}
+.carte.venir b{font-family:var(--titre);font-weight:800;letter-spacing:-.04em;
+  font-size:clamp(17px,2.2vw,24px);color:var(--gris)}
+.trio-grid .carte .face img{box-shadow:var(--ombre);border:1px solid var(--trait)}
+@media(max-width:560px){.trio-grid .carte{width:46%}}
 .carte{
   --piece:var(--encre);
   display:flex;flex-direction:column;text-decoration:none;
-  border:1px solid var(--trait);border-radius:20px;overflow:hidden;
-  background:var(--relief);
-  transition:border-color .2s ease,transform .2s cubic-bezier(.2,.8,.3,1);
+  border:0;background:transparent;
+  transition:transform .2s cubic-bezier(.2,.8,.3,1);
 }
-.carte:hover{border-color:var(--piece);transform:translateY(-3px)}
-.carte:focus-visible{outline:2px solid var(--piece);outline-offset:3px}
-/* la face est coupée en haut : on voit la plaque du plugin, pas toute la façade */
-.carte .face{position:relative;background:color-mix(in srgb,var(--piece) 13%,var(--fond));padding:26px 26px 0}
+.carte:hover{transform:translateY(-3px)}
+.trio-grid .carte:hover{transform:rotate(calc(var(--r,0deg) * .2)) translateY(-9px) scale(1.03);z-index:3}
+.carte:focus-visible{outline:2px solid var(--piece);outline-offset:6px}
+/* plus de casier : la face entière, posée nue */
+.carte .face{position:relative;background:transparent;padding:0}
 .carte .face img{
-  height:188px;object-fit:cover;object-position:top center;
-  border-radius:12px 12px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.25);
+  width:100%;height:auto;border-radius:16px;
 }
-.carte .dedans{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
+.carte .dedans{padding:20px 2px 0;display:flex;flex-direction:column;flex:1}
 .carte .dedans p{flex:0 0 auto}
 .carte h3{margin:0;font-size:34px;line-height:1;letter-spacing:-.045em}
 .carte .role{margin:7px 0 0;color:var(--piece);font-size:15px;font-weight:600}
 .carte p{margin:12px 0 0;color:var(--gris);font-size:15.5px}
 .carte .bas{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:20px}
-.carte .bas b{font-family:var(--titre);font-size:26px;letter-spacing:-.03em}
+.carte .bas b{font-family:var(--titre);font-size:clamp(32px,4.4vw,44px);line-height:1;letter-spacing:-.045em}
 .carte .bas span{color:var(--gris);font-size:15px}
 
 /* ---------- page d'un plugin ---------- */
@@ -221,27 +241,21 @@ h1,h2,h3,.mot{font-family:var(--titre);font-weight:800;letter-spacing:-.035em}
 .prod p.corps{color:var(--gris);margin:16px 0 0;max-width:48ch}
 
 /* les pièces, en pastilles de couleur */
-.rooms{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;
-  padding:7px;border-radius:15px;background:rgba(14,11,8,.5);backdrop-filter:blur(16px) saturate(1.5);
-  -webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 10px 30px rgba(0,0,0,.34)}
-.rooms .room{flex:1;min-width:0;justify-content:center;background:transparent;border-color:transparent;color:rgba(255,255,255,.72)}
-.rooms .room:hover{color:#fff;border-color:transparent;background:rgba(255,255,255,.1)}
-.rooms .room[aria-pressed="true"]{color:#15110d;background:#fff;border-color:transparent}
-.rooms .room .duree{display:none}
-@media(max-width:560px){.rooms{left:8px;right:8px;bottom:8px;padding:5px}.rooms .room{padding:8px 4px;font-size:11.5px}}
-.room{
-  display:inline-flex;align-items:center;gap:9px;
-  font-family:var(--texte);font-size:14.5px;font-weight:600;
-  border:1px solid var(--trait);border-radius:999px;padding:8px 15px 8px 11px;
-  background:transparent;color:var(--gris);cursor:pointer;
-  transition:color .16s,border-color .16s,background .16s;
-}
-.room:hover{color:var(--encre);border-color:var(--encre)}
-.room[aria-pressed="true"]{color:var(--fond);background:var(--encre);border-color:var(--encre)}
-.room:focus-visible{outline:2px solid var(--piece);outline-offset:3px}
-.room i{font-style:normal;width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 9px currentColor}
-.room .duree{font-weight:400;opacity:.72}
+/* Les presets ne sont plus une barre posee par-dessus : on clique directement
+   sur les onglets dessines dans la capture. La position de la rangee est
+   mesuree sur chaque image et passee en pourcentage, donc ca suit la taille. */
+.rooms{position:absolute;left:2.4%;right:2.4%;top:var(--pt);height:var(--ph);display:flex}
+.rooms .room{
+  flex:1;min-width:0;padding:0;border:0;background:transparent;
+  color:transparent;font-size:0;cursor:pointer;
+  transition:background-color .18s ease,box-shadow .18s ease}
+.rooms .room > *{display:none}
+/* juste assez pour comprendre que c'est cliquable, pas au point de
+   poser une boite par-dessus l'onglet deja dessine */
+.rooms .room:hover{background:rgba(255,255,255,.07)}
+.rooms .room[aria-pressed="true"]{cursor:default}
+.rooms .room[aria-pressed="true"]:hover{background:transparent}
+.rooms .room:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--encre)}
 
 dl.specs{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:9px 22px;font-size:15.5px;max-width:460px}
 dl.specs dt{color:var(--gris)}
@@ -307,7 +321,7 @@ dl.cgv dt{font-family:var(--titre);font-weight:800;font-size:18px;letter-spacing
 dl.cgv dd{margin:0;color:var(--gris)}
 
 /* ---------- pied de page ---------- */
-footer{border-top:1px solid var(--trait);padding:50px 0 64px;color:var(--gris);font-size:14.5px}
+footer{border-top:1px solid var(--trait);background:#000;padding:50px 0 64px;color:var(--gris);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
 footer .nom{font-family:var(--titre);color:var(--encre);font-weight:800;letter-spacing:-.045em;font-size:20px}
 footer a{color:var(--encre);text-decoration:none;border-bottom:1px solid var(--trait)}
@@ -322,3 +336,173 @@ footer .liens{display:grid;gap:7px}
 .tete-page{border-top:0}
 .tete-page h1{margin:6px 0 14px;font-size:clamp(44px,7.4vw,86px);line-height:.88;letter-spacing:-.05em}
 .tete-page .fil{margin:0}
+
+/* ==========================================================================
+   ESSAI BRILLANT VINTAGE — surcouche, rien d'autre n'est touché.
+   Pas du verre moderne : du matériel des années 70-80. Plastique moulé et
+   métal brossé, arêtes biseautées, lumière chaude, et le grain remonté,
+   parce que le vintage c'est de la matière, pas du lisse.
+   ========================================================================== */
+
+:root{
+  --ivoire:#f6ecd8;
+  --ambre:#e0a548;
+  --biseau:inset 0 1px 0 rgba(255,246,226,.42),inset 0 -1px 0 rgba(0,0,0,.38);
+}
+
+body::after{opacity:.075}
+
+/* le halo du haut prend la couleur de la page */
+.voile{background:
+  radial-gradient(130% 92% at 50% 0%,color-mix(in srgb,var(--page,#ff5f57) 26%,transparent),transparent 58%),
+  linear-gradient(180deg,rgba(14,9,4,.70),rgba(14,9,4,.46) 42%,rgba(14,9,4,.84))}
+
+/* une lumiere de la couleur de la page qui se promene lentement derriere
+   le contenu. Seule une transformation est animee, donc la carte graphique
+   s'en charge : ca ne redessine rien. */
+.voile::before{
+  content:"";position:absolute;inset:-35%;pointer-events:none;
+  background:radial-gradient(40% 40% at 50% 50%,
+    color-mix(in srgb,var(--page,#ff5f57) 40%,transparent),transparent 68%);
+  animation:ronde 38s ease-in-out infinite;
+  will-change:transform}
+@keyframes ronde{
+  0%{transform:translate3d(-16%,-8%,0) scale(1)}
+  33%{transform:translate3d(14%,6%,0) scale(1.2)}
+  66%{transform:translate3d(6%,-12%,0) scale(.92)}
+  100%{transform:translate3d(-16%,-8%,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.voile::before{animation:none}}
+.fond::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(118% 86% at 50% 42%,transparent 44%,rgba(0,0,0,.52) 100%)}
+
+body,.hero .lede,h1,h2,h3{color:var(--ivoire)}
+
+
+/* la barre : du noir plein. Pas de grain, pas de relief, rien. */
+.bar{
+  background:#000;
+  border-bottom:1px solid rgba(255,246,226,.09);
+  box-shadow:none}
+.bar::after{content:none}
+
+/* dans la barre, la marque se reduit au monogramme AUD, dans un bloc plat
+   collé au coin et pleine hauteur, a la maniere d'Arturia : couleur franche,
+   angles droits, lettres sombres dessus, aucun relief. */
+.bar .wrap{width:100%;max-width:none;margin:0;padding-right:var(--marge);align-items:stretch}
+/* le conteneur s'etire pour le bloc : la navigation, elle, reste centree */
+.bar .nav{display:flex;align-items:center}
+.brand .logo .li,.brand .logo .lo,.brand .logo .gen,.brand .logo .rm{display:none}
+.brand{
+  position:relative;isolation:isolate;overflow:hidden;
+  align-self:stretch;display:inline-flex;align-items:center;
+  padding:0 clamp(18px,2.6vw,30px);
+  border:0;border-radius:0;
+  background:#191511}
+/* la couleur est une couche qui glisse : au survol elle se retire vers la
+   gauche et ne laisse qu'une arete, le bloc devient noir et le logo clair */
+.brand::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--page,#ff5f57);
+  transition:transform .42s cubic-bezier(.76,0,.24,1)}
+.brand:hover::before,.brand:focus-visible::before{
+  transform:translateX(calc(-100% + 11px))}
+.brand .logo .la,.brand .logo .ud{background:#070603;transition:background-color .42s ease}
+.brand:hover .logo .la,.brand:hover .logo .ud,
+.brand:focus-visible .logo .la,.brand:focus-visible .logo .ud{background:var(--ivoire)}
+/* le bloc prend la couleur de la page : chaque plugin la sienne, l'accueil
+   et les questions le rouge de la marque. Comme chez Arturia, il ne bouge
+   ni au survol ni au defilement : c'est un reperage, pas une animation. */
+/* « Questions » n'a pas de couleur de plugin : il prend l'ambre de la machine */
+.nav a[aria-current="page"]{color:var(--ambre)}
+
+.tag,.prendre input,.pastille{box-shadow:var(--biseau),0 10px 24px rgba(0,0,0,.34)}
+
+.tag{background:linear-gradient(180deg,#2b2117,#1b150e);border-color:rgba(0,0,0,.5);
+  color:var(--ivoire);letter-spacing:.04em}
+
+.prendre input{background:linear-gradient(180deg,#160f08,#211810);
+  border-color:rgba(0,0,0,.55);color:var(--ivoire)}
+.prendre input:focus{border-color:var(--ambre);box-shadow:var(--biseau),0 0 0 3px rgba(224,165,72,.2)}
+
+.btn{
+  background:linear-gradient(180deg,#fbf3e1 0%,#efe3c9 44%,#cdbe9d 100%);
+  color:#1b1309;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(0,0,0,.2),
+             0 8px 20px rgba(0,0,0,.45);
+  position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0 0 58% 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),transparent);pointer-events:none}
+.btn:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+
+/* les presets se cliquent dans l'image : plus de plaque a habiller */
+
+/* les captures : pas de voile, juste un cadre qui a du corps */
+.shot::after,.pile>a::after,.carte .face::after{content:none}
+.shot{border-radius:18px;overflow:hidden;
+  border:1px solid rgba(0,0,0,.55);
+  box-shadow:var(--biseau),0 26px 54px rgba(0,0,0,.52)}
+.pile>a{border-color:rgba(0,0,0,.5);
+  box-shadow:inset 0 1px 0 rgba(255,246,226,.3),0 24px 50px rgba(0,0,0,.58)}
+.trio-grid .carte .face img{border-color:rgba(0,0,0,.5);
+  box-shadow:inset 0 1px 0 rgba(255,246,226,.26),0 20px 42px rgba(0,0,0,.5)}
+
+.dots i{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 14px currentColor,
+  0 0 0 1px rgba(0,0,0,.45)}
+
+.carte.venir .face{background:linear-gradient(180deg,#241b12,#171009);
+  border-style:solid;border-color:rgba(0,0,0,.5);box-shadow:var(--biseau)}
+.carte.venir b{color:rgba(246,236,216,.42);letter-spacing:.06em}
+
+/* le pied : noir plein lui aussi. Le grain est une couche fixe au-dessus de
+   toute la page, alors on fait passer le pied par-dessus pour l'en sortir. */
+footer{
+  background:#000;
+  border-top:1px solid rgba(246,236,216,.09);
+  position:relative;z-index:1000}
+
+/* ---------- un peu de grain dans le mot ----------
+   Le grain global passe déjà par-dessus tout. Ici on en met *dans* les
+   lettres : une texture de bruit multipliée sur l'encre. Pour les formes
+   pleines ça passe par leur masque, pour le texte par un découpage.
+   Seul le grand logo est concerné, pas celui de la barre : à petite taille
+   le grain ne fait pas matière, il fait sale. */
+.hero .logo{
+  --grain-mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  background-image:var(--grain-mot),linear-gradient(0deg,var(--encre),var(--encre));
+  background-blend-mode:multiply,normal;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.hero .logo .la,.hero .logo .ud{
+  background-image:var(--grain-mot),linear-gradient(0deg,var(--encre),var(--encre));
+  background-blend-mode:multiply,normal;
+}
+/* le ® garde sa couleur : il est trop petit pour porter du grain */
+.hero .logo .rm{-webkit-text-fill-color:var(--gris)}
+
+/* la photo derive deux fois plus vite qu'avant */
+.piece{animation-duration:60s}
+
+/* ---------- les entrees ----------
+   Pas de fondu qui remonte a chaque section : c'est le tic de tous les sites.
+   On reprend le geste du bloc de marque, un volet qui s'ouvre vers la droite,
+   et on le reserve a ce qui arrive en haut de page. Le reste est simplement la.
+   Tout est en clip-path, opacite et transform : rien a redessiner. */
+@keyframes volet{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes remonte{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+@keyframes depose{from{opacity:0;transform:scale(.975)}to{opacity:1;transform:none}}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+
+.hero .logo,.prod h1,.tete-page h1{animation:volet .95s cubic-bezier(.76,0,.24,1) both}
+.hero .lede,.prod .role-gros,.tete-page .sous{animation:remonte .7s ease-out .22s both}
+.hero .meta-row,.prod .specs{animation:remonte .7s ease-out .36s both}
+.prod .buy{animation:remonte .7s ease-out .5s both}
+.prod .shot{animation:depose 1.05s cubic-bezier(.2,.8,.3,1) .12s both}
+/* la pile suit deja le defilement : on ne touche qu'a son opacite */
+.hero .pile{animation:apparait 1.15s ease-out .24s both}
+/* le bloc de marque s'ouvre comme le titre, juste avant lui */
+.bar .brand{animation:volet .65s cubic-bezier(.76,0,.24,1) both}
+
+@media(prefers-reduced-motion:reduce){
+  .hero .logo,.prod h1,.tete-page h1,.hero .lede,.prod .role-gros,.tete-page .sous,
+  .hero .meta-row,.prod .specs,.prod .buy,.prod .shot,.hero .pile,.bar .brand{animation:none}}

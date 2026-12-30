@@ -5,12 +5,13 @@
 import json, os, pathlib
 
 RACINE = pathlib.Path(__file__).parent
+MARQUE = "#ff5f57"
 SITE = "https://audiogen-plugin.github.io"
 MAIL = "audiogen.plugin@gmail.com"
 
 PLUGINS = [
     {
-        "slug": "vent", "nom": "VENT", "role": "Clipper", "prix": "10",
+        "slug": "vent", "pt": "92.7", "ph": "5.65", "plaque": "FAN clipper", "vignette": "shot-vent-agua.jpg", "nom": "VENT", "role": "Clipper", "prix": "10",
         "piece": "#25a35a",
         "titre": "VENT, le clipper qui range les basses — AUDIOGEN",
         "desc": "VENT est un clipper VST3 pour Windows qui sépare le grave du reste du spectre, le clippe à part et lui rend le gain pris. Les crêtes sont matées sans perte de niveau. Gratuit.",
@@ -29,7 +30,7 @@ PLUGINS = [
         "carte": "Il sépare le grave du reste avant de taper, pour que les crêtes soient matées sans que le niveau bouge.",
     },
     {
-        "slug": "echo", "nom": "ECHO", "role": "Reverb", "prix": "15",
+        "slug": "echo", "pt": "64.58", "ph": "4.6", "plaque": "Reverb", "vignette": "shot-echo-backrooms.jpg", "nom": "ECHO", "role": "Reverb", "prix": "15",
         "piece": "#3fa9ff",
         "titre": "ECHO, la reverb à plateau Dattorro — AUDIOGEN",
         "desc": "ECHO est une reverb VST3 pour Windows bâtie sur le plateau en huit de Jon Dattorro, avec égaliseur dynamique et trois pièces mesurées au T60. Gratuit.",
@@ -48,7 +49,7 @@ PLUGINS = [
         "carte": "Une queue construite sur le plateau en huit de Dattorro, avec un égaliseur dynamique posé dessus pour laisser passer la voix.",
     },
     {
-        "slug": "bback", "nom": "BBACK", "role": "Multi-effet", "prix": "10",
+        "slug": "bback", "pt": "92.9", "ph": "5.6", "plaque": "Multi-effet", "vignette": "shot-bback-grunt.jpg", "nom": "BBACK", "role": "Multi-effet", "prix": "10",
         "piece": "#d8a14a",
         "titre": "BBACK, le multi-effet pour les voix de back — AUDIOGEN",
         "desc": "BBACK est un multi-effet VST3 pour Windows qui place les voix de back derrière le lead : couleur, filtre, delay synchronisé au tempo et stéréo, en trois scènes. Gratuit.",
@@ -62,7 +63,7 @@ PLUGINS = [
             ("VICE", "1/4", "#ff6ec7", "shot-bback-vice.jpg", False),
         ],
         "specs": [("Réglages", "Dose et panoramique"),
-                  ("Tempo", "Lu dans l'hôte, delay synchronisé"),
+                  ("Tempo", "Delay synchro au BPM"),
                   ("Format", "VST3, Windows 64 bits")],
         "carte": "Quatre étages dans l'ordre, et un filtre qui recule les voix sans les rendre sourdes. Le delay se cale seul sur ton tempo.",
     },
@@ -71,11 +72,11 @@ PLUGINS = [
 PRINCIPE = [
     ("#28c840", "Un potard",
      "Un seul réglage qui compte, de 0 à 100. À 0, le son qui ressort est exactement celui qui rentre. Pas « presque », exactement."),
-    ("#3fa9ff", "Trois pièces",
+    ("#3fa9ff", "Trois presets",
      "Chaque plugin a trois caractères, pensés pour une matière précise. On en choisit un, on ne le bricole pas."),
     ("#ffa21a", "Réglé à la mesure",
      "Les temps de réverbération, les taux de distorsion et les niveaux ne sont pas posés à l'oreille. Ils sont mesurés, et vérifiés à chaque version."),
-    ("#ff5f57", "Même niveau, toujours",
+    ("#ff5f57", "Même niveau",
      "Changer de pièce ne change pas le volume. Ce que tu entends, c'est la couleur, pas un gain qui t'embrouille."),
 ]
 
@@ -85,14 +86,16 @@ QUESTIONS = [
     ("Et sur Mac ?",
      "Pas encore. Les versions macOS, en VST3 et en AU, signées et notarisées par Apple, sont en préparation."),
     ("Qu'est-ce qui se passe quand le potard est à zéro ?",
-     "Rien. Le son qui sort est exactement celui qui entre, à l'échantillon près. C'est vérifié à chaque version, pas juste promis."),
+     "Rien. Le son qui sort est exactement celui qui entre, à l'échantillon près."),
 ]
 
 MOT = ('<span class="la">A</span><span class="ud">U<span class="ld">D</span></span>'
-       'I<span class="lo">O</span><span class="gen">GEN</span>')
+       '<span class="li">I</span><span class="lo">O</span><span class="gen">GEN</span>')
+MOT_HERO = MOT + '<sup class="rm">\u00ae</sup>'
 
 
-def tete(titre, desc, canon, image, ld_blocs):
+def tete(titre, desc, canon, image, ld_blocs, partage=None):
+    partage = partage or titre
     ld = json.dumps({"@context": "https://schema.org", "@graph": ld_blocs},
                     ensure_ascii=False, separators=(",", ":"))
     return f"""<!DOCTYPE html>
@@ -112,11 +115,11 @@ def tete(titre, desc, canon, image, ld_blocs):
 <meta property="og:site_name" content="AUDIOGEN">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="{canon}">
-<meta property="og:title" content="{titre}">
+<meta property="og:title" content="{partage}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}/{image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{titre}">
+<meta name="twitter:title" content="{partage}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{SITE}/{image}">
 
@@ -140,9 +143,9 @@ def barre(actif=None):
     liens = []
     for p in PLUGINS:
         cur = ' aria-current="page"' if actif == p["slug"] else ""
-        liens.append(f'<a href="/{p["slug"]}/"{cur}>{p["nom"]}</a>')
+        liens.append(f'<a href="/{p["slug"]}/" style="--c:{p["piece"]}"{cur}>{p["nom"]}</a>')
     cur = ' aria-current="page"' if actif == "principe" else ""
-    liens.append(f'<a href="/principe/"{cur}>Le principe</a>')
+    liens.append(f'<a href="/principe/"{cur}>Questions</a>')
     return f"""<header class="bar">
   <div class="wrap">
     <a class="brand" href="/"><b class="logo">{MOT}</b></a>
@@ -158,7 +161,7 @@ def pied():
     <div>
       <span class="dots sm" style="margin-bottom:12px"><i class="g"></i><i class="r"></i></span>
       <div class="nom logo">{MOT}</div>
-      <div style="margin-top:6px">Plugins audio, faits à Paris</div>
+      <div style="margin-top:6px">Plugins audio</div>
     </div>
     <div class="liens">
       <div>Une question, un bug, une idée</div>
@@ -180,11 +183,19 @@ def bloc_pieces(p):
         d = f'<span class="duree">{duree}</span>' if duree else ""
         out.append(
             f'<button class="room" type="button" aria-pressed="{str(actif).lower()}"'
+            f' aria-label="{nom.title()}"'
             f' data-shot="/{shot}" data-piece="{coul}"'
             f' data-alt="Interface du plugin {p["nom"]} sur la pièce {nom.title()}">'
             f'<i style="background:{coul};color:{coul}"></i>{nom}{d}</button>'
         )
     return "\n        ".join(out)
+
+
+VIGNETTES = {
+    "vent":  {"echo": "shot-echo-backrooms.jpg", "bback": "shot-bback-grunt.jpg"},
+    "echo":  {"vent": "shot-vent-agua.jpg",      "bback": "shot-bback-mordor.jpg"},
+    "bback": {"vent": "shot-vent-backrooms.jpg", "echo": "shot-echo-matt.jpg"},
+}
 
 
 def page_plugin(p):
@@ -206,31 +217,29 @@ def page_plugin(p):
         f"<dt>{d}</dt><dd>{v}</dd>" for d, v in p["specs"])
     autres = [q for q in PLUGINS if q["slug"] != p["slug"]]
     cartes = "\n      ".join(
-        f'<a class="carte" href="/{q["slug"]}/" style="--piece:{q["piece"]}">'
-        f'<div class="dedans"><h3>{q["nom"]}</h3><p class="role">{q["role"]}</p>'
-        f'<p>{q["carte"]}</p>'
-        f'<div class="bas"><b>Gratuit</b><span>VST3 pour Windows</span></div></div></a>'
+        f'<a class="carte" href="/{q["slug"]}/" style="--piece:{q["piece"]}" '
+        f'aria-label="{q["nom"]}, {q["role"].lower()}"><div class="face">'
+        f'<img src="/{VIGNETTES[p["slug"]][q["slug"]]}" alt="Interface du plugin {q["nom"]}" '
+        f'width="{q["w"]}" height="{q["h"]}"></div></a>'
         for q in autres)
+    cartes += '\n      <div class="carte venir"><div class="face"><b>\u00c0 venir</b></div></div>'
 
-    return tete(p["titre"], p["desc"], canon, actif_shot, ld) + f"""<body>
+    return tete(p["titre"], p["desc"], canon, actif_shot, ld) + f"""<body style="--page:{p['piece']}">
 {barre(p['slug'])}
 {fond()}
 <main>
 <article class="prod" style="--piece:{p['piece']}">
   <div class="wrap">
-    <p class="fil"><a href="/">AUDIOGEN</a> <span>→</span> <span>{p['nom']}</span></p>
     <div class="grid">
       <div class="shot">
         <img src="/{actif_shot}" alt="Interface du plugin {p['nom']}" width="{p['w']}" height="{p['h']}">
-        <div class="rooms" role="group" aria-label="Pieces de {p['nom']}">
+        <div class="rooms" role="group" aria-label="Presets de {p['nom']}" style="--pt:{p['pt']}%;--ph:{p['ph']}%">
         {bloc_pieces(p)}
         </div>
       </div>
       <div>
         <h1>{p['nom']}</h1>
-        <p class="role-gros">{p['role']} pour Windows</p>
-        <p class="what">{p['what']}</p>
-        <p class="corps">{p['corps']}</p>
+        <p class="role-gros">{p['plaque']}</p>
         <dl class="specs">
         {specs}
         </dl>
@@ -242,8 +251,6 @@ def page_plugin(p):
 
 <section class="bloc">
   <div class="wrap">
-    <h2>Les deux autres</h2>
-    <p class="sous">Même principe, une autre matière.</p>
     <div class="trio-grid">
       {cartes}
     </div>
@@ -255,7 +262,9 @@ def page_plugin(p):
 
 def page_accueil():
     canon = SITE + "/"
-    titre = "AUDIOGEN, plugins audio VST3 : clipper, reverb et multi-effet pour les backs"
+    titre = "AUDIOGEN — plugins audio"
+    partage = ("AUDIOGEN, plugins audio VST3 : clipper, reverb "
+               "et multi-effet pour les backs")
     desc = ("Trois plugins VST3 gratuits pour Windows : VENT (clipper qui range les basses), "
             "ECHO (reverb à plateau Dattorro) et BBACK (multi-effet pour voix de back). "
             "Un seul potard, trois pièces, réglages mesurés.")
@@ -275,7 +284,7 @@ def page_accueil():
 
     faq = "\n      ".join(f"<div><dt>{q}</dt><dd>{r}</dd></div>" for q, r in QUESTIONS)
 
-    return tete(titre, desc, canon, "shot-bback-grunt.jpg", ld) + f"""<body>
+    return tete(titre, desc, canon, "shot-bback-grunt.jpg", ld, partage) + f"""<body style="--page:{MARQUE}">
 {barre()}
 {fond()}
 <main>
@@ -283,8 +292,8 @@ def page_accueil():
   <div class="wrap hero-grid">
     <div id="titre">
       <span class="dots"><i class="g"></i><i class="r"></i></span>
-      <h1 class="logo">{MOT}</h1>
-      <p class="lede">Arrête de régler.<br>Mixe.</p>
+      <h1 class="logo">{MOT_HERO}</h1>
+      <p class="lede">PLUGIN</p>
       <div class="meta-row">
         <span class="tag">VST3 pour Windows 64 bits</span>
       </div>
@@ -328,16 +337,13 @@ def page_principe():
     return tete("Le principe — AUDIOGEN",
                 "Pourquoi les plugins AUDIOGEN n\u2019ont qu\u2019un seul potard, et les questions "
                 "qu\u2019on pose avant d\u2019acheter : compatibilit\u00e9, licence, installation.",
-                canon, "shot-echo-crystal.jpg", ld) + f"""<body>
+                canon, "shot-echo-crystal.jpg", ld) + f"""<body style="--page:{MARQUE}">
 {barre("principe")}
 {fond()}
 <main>
 <section class="bloc tete-page">
   <div class="wrap">
-    <p class="fil"><a href="/">AUDIOGEN</a> <span>\u2192</span> <span>Le principe</span></p>
     <h1>Le principe</h1>
-    <p class="sous">Un plugin qui demande vingt minutes de r\u00e9glage avant de sonner n\u2019a pas fait
-    son travail. Celui-l\u00e0, on l\u2019a fait en amont.</p>
     <div class="cols">
       {colonnes}
     </div>
