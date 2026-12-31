@@ -290,12 +290,6 @@ def page_accueil():
             for i, p in enumerate(PLUGINS)]},
     ]
 
-    colonnes = "\n      ".join(
-        f'<div><span class="pastille" style="--p:{c}"></span><h3>{t}</h3><p>{x}</p></div>'
-        for c, t, x in PRINCIPE)
-
-    faq = "\n      ".join(f"<div><dt>{q}</dt><dd>{r}</dd></div>" for q, r in QUESTIONS)
-
     return tete(titre, desc, canon, "shot-bback-grunt.jpg", ld, partage) + f"""<body style="--page:{MARQUE}">
 {barre()}
 {fond()}
